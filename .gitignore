@@ -1,0 +1,9 @@
+/.venv/
+/Qwen2.5-7B-Instruct/
+/rapporti/
+__pycache__/
+*.pyc
+*.gguf
+*.safetensors
+.env
+.env.*
