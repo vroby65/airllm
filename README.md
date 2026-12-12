@@ -1,12 +1,12 @@
-# AirLLM Terminal
+# AirLLM da terminale
 
-A local terminal chat and benchmark for Qwen2.5-7B-Instruct. Compare standard layer-streamed inference with an experimental **Loop Transformer** mode, using the same checkpoint for both. This project uses [AirLLM](https://github.com/lyogavin/airllm) as a dependency; it is not the upstream AirLLM package.
+Chat locale e benchmark per Qwen2.5-7B-Instruct. Confronta la modalità standard, che carica i layer via [AirLLM](https://github.com/lyogavin/airllm), con il **Loop Transformer** sperimentale, a parità di pesi. Questo progetto usa AirLLM come dipendenza: non è il pacchetto ufficiale.
 
-[Italian documentation](README.it.md) · [Bootable live edition](https://github.com/vroby65/airllm.asm)
+[Versione inglese](https://github.com/vroby65/airllm/tree/main) · [Edizione live avviabile](https://github.com/vroby65/airllm.asm/tree/italiano)
 
-## Install
+## Installazione
 
-From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
+Dalla radice del repository, con [uv](https://docs.astral.sh/uv/) installato:
 
 ```bash
 uv venv --python 3.12 .venv
@@ -17,19 +17,19 @@ uv pip install --python .venv/bin/python -r requirements.txt
   --local-dir Qwen2.5-7B-Instruct
 ```
 
-This example installs CPU PyTorch. The scripts use CUDA automatically if available in the installed PyTorch build. Online access is needed for setup; chat and benchmark use the local checkpoint. Allow additional disk space for AirLLM's layer-split copy.
+L'esempio installa PyTorch per CPU. Se la versione installata supporta CUDA e la GPU è disponibile, gli script la usano automaticamente. Serve la rete per l'installazione; chat e benchmark usano i pesi locali. Tieni spazio libero anche per la copia dei layer separati prodotta da AirLLM.
 
 ## Chat
 
 ```bash
-./chat.sh           # standard mode
-./chat.sh --loop    # experimental loop
+./chat.sh           # modalità standard
+./chat.sh --loop    # loop sperimentale
 ./chat.sh --loop 'Spiegami cosa fa il loop.'
 ```
 
-The prompt and replies default to Italian. Interactive chat retains history until Ctrl+D. With a positional question and non-interactive input, it prints a single reply.
+La chat usa l'italiano per impostazione predefinita e conserva il contesto fino a Ctrl+D. Con una domanda come argomento e l'input non interattivo, stampa una sola risposta.
 
-The loop runs decoder layers at indices 11–16 three times, blends each pass into the running hidden state by one third, and preserves the KV cache from the first pass. The loop changes inference, not the weights. It takes extra compute; the project does not assume it improves answer quality.
+Il loop ripete tre volte i layer del decoder con indici 11–16. A ogni passaggio combina il risultato con lo stato precedente, con un peso di un terzo, e conserva la cache KV del primo passaggio. I pesi non cambiano. Il loop richiede più calcoli e non implica risposte migliori.
 
 ## Benchmark
 
@@ -38,10 +38,10 @@ The loop runs decoder layers at indices 11–16 three times, blends each pass in
 ./bench.sh --case percorso
 ```
 
-The same Italian cases run in standard and loop mode with greedy decoding. Each run writes a Markdown report under `rapporti/` with response lengths, timing, generated tokens and factual checks. The checks are specific to these cases, not a general model-quality score.
+Il benchmark esegue gli stessi casi in italiano nelle due modalità, scegliendo sempre il token più probabile. Salva in `rapporti/` un file Markdown con risposte, tempi, token e controlli fattuali. I controlli valgono per questi casi e non sono una misura generale della qualità del modello.
 
 ```bash
 .venv/bin/python -m unittest discover -v
 ```
 
-This repository includes the scripts and tests, not the [Qwen checkpoint](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct), generated reports or local Python environment.
+Il repository contiene sorgenti e test, non i [pesi del modello](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct), i rapporti generati o l'ambiente Python locale.
